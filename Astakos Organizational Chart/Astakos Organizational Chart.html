@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astakos Fish Market — Organizational Chart</title>
+<style>
+  :root{
+    --navy:#0f2247;
+    --navy-2:#16305e;
+    --blue:#1d5aa6;
+    --blue-tint:#eaf2fb;
+    --green:#1f6e4f;
+    --green-tint:#eaf7f1;
+    --orange:#d9772e;
+    --orange-tint:#fdf1e7;
+    --teal:#12807e;
+    --purple:#6a2fa0;
+    --ink:#1a2233;
+    --muted:#65708a;
+    --line:#d7dce6;
+    --paper:#f4f6fa;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background-color:var(--paper);
+    background-image:url('Astakos_Logo.png');
+    background-repeat:no-repeat;
+    background-position:center center;
+    background-size:min(70vw,720px) auto;
+    background-attachment:fixed;
+    color:var(--ink);
+    padding:48px 24px 64px;
+  }
+  .wrap{max-width:1240px;margin:0 auto;}
+
+  header{text-align:center;margin-bottom:36px;}
+  header .eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--muted);
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  header h1{font-size:26px;font-weight:800;letter-spacing:0.5px;color:var(--navy);}
+  header p.sub{font-size:13px;color:var(--muted);margin-top:6px;}
+
+  /* ---- Director card ---- */
+  .director-row{display:flex;justify-content:center;margin-bottom:0;}
+  .director{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:14px;padding:22px 30px;
+    width:100%;max-width:620px;box-shadow:0 8px 24px rgba(15,34,71,0.18);
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .director .avatar{
+    width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,0.55);
+    display:flex;align-items:center;justify-content:center;flex:none;font-size:20px;
+  }
+  .director .name{font-size:19px;font-weight:800;letter-spacing:0.3px;}
+  .director .role{font-size:11.5px;font-weight:700;letter-spacing:1.5px;color:#9cc2f0;margin:2px 0 10px;text-transform:uppercase;}
+  .director ul{list-style:none;}
+  .director li{font-size:12.5px;padding:2px 0;line-height:1.5;opacity:0.95;}
+  .director li::before{content:"— ";opacity:0.6;}
+
+  /* ---- connectors ---- */
+  .connector{display:flex;flex-direction:column;align-items:center;}
+  .stem{width:2px;height:26px;background:var(--line);}
+  .bar{height:2px;background:var(--line);}
+
+  /* ---- 3-column layout ---- */
+  .columns{display:flex;justify-content:center;align-items:flex-start;gap:22px;margin-top:0;flex-wrap:wrap;}
+  .col{width:340px;}
+
+  .col-head{
+    border-radius:12px;padding:16px 18px;margin-bottom:14px;color:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,0.10);
+  }
+  .col-head.bsm{background:linear-gradient(135deg,var(--blue) 0%,#153f78 100%);}
+  .col-head.ops{background:linear-gradient(135deg,var(--green) 0%,#134a34 100%);}
+  .col-head.sales{background:linear-gradient(135deg,var(--orange) 0%,#a5551c 100%);}
+  .col-head .name{font-size:15.5px;font-weight:800;}
+  .col-head .role{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:0.9;margin:2px 0 8px;}
+  .col-head .tagline{font-size:11.5px;line-height:1.5;font-style:italic;opacity:0.92;}
+
+  .section{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin-bottom:10px;
+  }
+  .section .stitle{
+    display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
+    letter-spacing:0.4px;margin-bottom:7px;
+  }
+  .section .stitle .ic{font-size:13px;}
+  .section ul{list-style:none;}
+  .section li{font-size:11.8px;line-height:1.55;color:#3a4257;padding:1.5px 0;}
+  .section li::before{content:"•  ";font-weight:800;}
+
+  .col.bsm-col .stitle{color:var(--blue);}
+  .col.bsm-col .section li::before{color:var(--blue);}
+  .col.ops-col .stitle{color:var(--green);}
+  .col.ops-col .section li::before{color:var(--green);}
+  .col.sales-col .stitle{color:var(--orange);}
+  .col.sales-col .section li::before{color:var(--orange);}
+
+  .section.dev{border:1.5px dashed var(--blue);position:relative;}
+  .dev-tag{
+    position:absolute;top:-9px;right:10px;background:#ffd166;color:#5c3d00;
+    font-size:9px;font-weight:800;letter-spacing:0.5px;padding:2px 7px;border-radius:20px;
+    text-transform:uppercase;
+  }
+
+  /* ---- sales reps ---- */
+  .rep-card{
+    background:var(--card);border:1.5px solid var(--orange-tint);border-left:4px solid var(--orange);
+    border-radius:10px;padding:12px 14px;margin-bottom:12px;
+  }
+  .rep-card .name{font-size:13.5px;font-weight:800;color:var(--navy);}
+  .rep-card .role{font-size:10.5px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:0.5px;margin:1px 0 6px;}
+  .rep-card ul{list-style:none;}
+  .rep-card li{font-size:11.5px;line-height:1.5;color:#3a4257;padding:1.5px 0;}
+  .rep-card li::before{content:"•  ";font-weight:800;color:var(--orange);}
+
+  /* ---- footer strips ---- */
+  .together{
+    max-width:1100px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:18px;
+    justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.04);
+  }
+  .together .item{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:220px;max-width:260px;}
+  .together .ic{font-size:18px;flex:none;line-height:1.4;}
+  .together .txt{font-size:11.8px;color:#3a4257;line-height:1.4;}
+  .together .label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--navy);text-transform:uppercase;text-align:center;width:100%;margin-bottom:4px;}
+
+  .goal{
+    max-width:1100px;margin:16px auto 0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:12px;padding:20px 26px;text-align:center;
+  }
+  .goal .label{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#9cc2f0;text-transform:uppercase;margin-bottom:6px;}
+  .goal p{font-size:13px;line-height:1.6;max-width:760px;margin:0 auto;opacity:0.95;}
+
+  footer.pagefoot{text-align:center;margin-top:28px;font-size:10.5px;color:var(--muted);}
+
+  /* ---- section divider ---- */
+  .divider{max-width:1100px;margin:56px auto 0;display:flex;align-items:center;gap:14px;}
+  .divider .ln{flex:1;height:1px;background:var(--line);}
+  .divider .dot{width:6px;height:6px;border-radius:50%;background:var(--line);}
+
+  .week-header{text-align:center;margin:26px 0 22px;}
+  .week-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+  .week-header h2{font-size:22px;font-weight:800;letter-spacing:0.3px;color:var(--navy);}
+  .week-header p.sub{font-size:12.5px;color:var(--muted);margin-top:6px;}
+
+  /* ---- flow strip ---- */
+  .flow-strip{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 32px;max-width:1100px;}
+  .flow-pill{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:150px;padding:11px 8px;border-radius:10px;color:#fff;text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.12);
+  }
+  .flow-pill .d{font-size:12.5px;font-weight:800;letter-spacing:0.5px;}
+  .flow-pill .o{font-size:9.5px;opacity:0.9;margin-top:3px;text-transform:uppercase;letter-spacing:0.6px;}
+  .flow-arrow{font-size:16px;color:var(--line);font-weight:800;}
+
+  .day-mon{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .day-tue{background:linear-gradient(135deg,var(--teal) 0%,#0b5a58 100%);}
+  .day-wed{background:linear-gradient(135deg,var(--green) 0%,#134a34 100%);}
+  .day-thu{background:linear-gradient(135deg,var(--orange) 0%,#a5551c 100%);}
+  .day-fri{background:linear-gradient(135deg,var(--purple) 0%,#421c6b 100%);}
+
+  /* ---- day columns ---- */
+  .days-row{display:flex;justify-content:center;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+  .day-col{width:228px;}
+  .day-head{border-radius:12px;padding:15px 14px 13px;margin-bottom:12px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,0.10);position:relative;}
+  .day-head .badge{
+    position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;background:#fff;
+    color:var(--navy);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,0,0,0.22);
+  }
+  .day-head .dname{font-size:14px;font-weight:800;letter-spacing:0.2px;}
+  .day-head .dtag{font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;opacity:0.85;margin:1px 0 6px;}
+  .day-head .dobj{font-size:10.3px;line-height:1.45;opacity:0.92;}
+
+  .day-col .section{padding:10px 11px;margin-bottom:8px;}
+  .day-col .section .stitle{font-size:10.8px;gap:5px;margin-bottom:5px;}
+  .day-col .section li{font-size:10.6px;line-height:1.5;padding:1px 0;}
+
+  .day-col.mon .stitle{color:var(--navy-2);}
+  .day-col.mon .section li::before{color:var(--navy-2);}
+  .day-col.tue .stitle{color:var(--teal);}
+  .day-col.tue .section li::before{color:var(--teal);}
+  .day-col.wed .stitle{color:var(--green);}
+  .day-col.wed .section li::before{color:var(--green);}
+  .day-col.thu .stitle{color:var(--orange);}
+  .day-col.thu .section li::before{color:var(--orange);}
+  .day-col.fri .stitle{color:var(--purple);}
+  .day-col.fri .section li::before{color:var(--purple);}
+
+  /* ---- KPI box ---- */
+  .kpi-box{max-width:1100px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 24px;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+  .kpi-box .label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--navy);text-transform:uppercase;margin-bottom:12px;text-align:center;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:7px 22px;}
+  .kpi-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:#3a4257;border-bottom:1px dashed var(--line);padding:5px 0;}
+  .kpi-item .kname{font-weight:600;}
+  .kpi-item .ktag{font-size:9.5px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);flex:none;}
+  .kpi-item .ktag.done{color:var(--green);}
+
+  /* ---- non-negotiables ---- */
+  .nonneg{max-width:1100px;margin:16px auto 0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);border-radius:12px;padding:20px 26px;}
+  .nonneg .label{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#9cc2f0;text-transform:uppercase;margin-bottom:14px;text-align:center;}
+  .nonneg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px 20px;}
+  .nn-item{display:flex;gap:8px;align-items:flex-start;color:#fff;}
+  .nn-item .num{font-size:11px;font-weight:800;color:#9cc2f0;flex:none;min-width:14px;}
+  .nn-item .txt{font-size:11.2px;line-height:1.5;opacity:0.95;}
+  .nn-item .txt b{font-weight:800;}
+
+  @media (max-width:760px){
+    .columns{flex-direction:column;align-items:center;}
+    .col{width:100%;max-width:400px;}
+    .days-row{flex-direction:column;align-items:center;}
+    .day-col{width:100%;max-width:380px;}
+    .flow-strip{flex-direction:column;}
+    .flow-arrow{transform:rotate(90deg);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Astakos Wholesale</div>
+    <h1>Organizational Chart</h1>
+    <p class="sub">Roles, responsibilities and how the team works together</p>
+  </header>
+
+  <div class="director-row">
+    <div class="director">
+      <div class="avatar">★</div>
+      <div>
+        <div class="name">Michael Messiou</div>
+        <div class="role">Director</div>
+        <ul>
+          <li>Overall leadership, strategy, commercial direction</li>
+          <li>Business growth, key relationships and partnerships</li>
+          <li>Financial performance and profitability</li>
+          <li>Approves strategy, plans and major decisions</li>
+<li>Weekly 1-on-1 meetings with each account manager</li>
+          <li>Coaching, training and performance support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <div class="stem"></div>
+    <div class="bar" style="width:1064px;max-width:94vw;"></div>
+    <div style="display:flex;justify-content:space-between;width:1064px;max-width:94vw;">
+      <div class="stem" style="margin-left:168px;"></div><div class="stem"></div><div class="stem" style="margin-right:168px;"></div>
+    </div>
+  </div>
+
+  <div class="columns">
+
+    <!-- MC TANURIO -->
+    <div class="col bsm-col">
+      <div class="col-head bsm">
+        <div class="name">MC Tanurio</div>
+        <div class="role">Business Systems Manager</div>
+        <div class="tagline">Responsible for systems, processes, data, reporting and sales enablement.</div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">💻</span>Systems &amp; CRM Management</div>
+        <ul>
+          <li>Manage Monday CRM and Leads board</li>
+          <li>Maintain data accuracy and integrity</li>
+          <li>Create and manage workflows &amp; automations</li>
+          <li>User access, permissions and data governance</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🔀</span>Sales Systems &amp; Processes</div>
+        <ul>
+          <li>Design and document sales processes</li>
+          <li>Ensure sales team follows weekly structure</li>
+          <li>Create templates, forms and checklists</li>
+          <li>Develop sales cheat sheets &amp; language guide</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">📊</span>Reporting &amp; Analytics</div>
+        <ul>
+          <li>Build and maintain dashboards &amp; KPI reports</li>
+          <li>Weekly variance report (every Monday)</li>
+          <li>Pipeline reviews and activity tracking</li>
+          <li>Insights and recommendations to MD</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🏷️</span>Product &amp; Pricing Coordination</div>
+        <ul>
+          <li>Fresho data extraction, every Monday morning</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🤝</span>Sales Team Support</div>
+        <ul>
+          <li>Provide tools, scripts and email automations</li>
+          <li>Help resolve system or process issues</li>
+        </ul>
+      </div>
+
+      <div class="section dev">
+        <span class="dev-tag">In developing stage</span>
+        <div class="stitle"><span class="ic">⚡</span>Automation &amp; Data Backup</div>
+        <ul>
+          <li>Maintain Zapier and other automations</li>
+          <li>Integrate tools and reduce manual work</li>
+          <li>Manage backups (EasyBackup for phones)</li>
+          <li>Ensure all contacts and data are safe</li>
+          <li>Disaster recovery and data protection planning</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ALESSIA -->
+    <div class="col ops-col">
+      <div class="col-head ops">
+        <div class="name">Alessia Britti</div>
+        <div class="role">Operations &amp; Office Manager</div>
+        <div class="tagline">Oversees operations and office administration. Also supports sales activities when needed.</div>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">📦</span>Operations Management</div>
+        <ul>
+          <li>Ensure smooth day-to-day operations</li>
+          <li>Coordinate with suppliers and logistics</li>
+          <li>Monitor stock levels and product availability</li>
+          <li>Identify and resolve operational issues</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🚚</span>Order &amp; Product Fulfillment</div>
+        <ul>
+          <li>Process and confirm customer orders</li>
+          <li>Ensure accurate picking and packing</li>
+          <li>Coordinate deliveries and dispatch</li>
+          <li>Ensure products go out on time and correctly</li>
+        </ul>
+      </div>
+
+   <div class="section">
+        <div class="stitle"><span class="ic">🏷️</span>Product &amp; Pricing Coordination</div>
+        <ul>
+          <li>Work with operations on product availability</li>
+          <li>Monitor pricing accuracy and updates</li>
+          <li>Communicate weekly product focus</li>
+          <li>Provide product information to sales team</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">📋</span>Product &amp; Inventory</div>
+        <ul>
+          <li>Maintain inventory accuracy</li>
+          <li>Update product availability</li>
+          <li>Communicate availability to sales team</li>
+          <li>Support new product or special requests</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">📈</span>Sales Reporting</div>
+        <ul>
+          <li>Compile weekly sales activity reports</li>
+          <li>Track order and fulfillment status</li>
+          <li>Monitor sales performance by product/group</li>
+          <li>Provide data and insights to MD and sales team</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🏷️</span>Product &amp; Pricing Coordination</div>
+        <ul>
+          <li>Work with operations on product availability</li>
+          <li>Monitor pricing accuracy and updates</li>
+          <li>Communicate weekly product focus</li>
+          <li>Provide product information to sales team</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🏢</span>Office Management</div>
+        <ul>
+          <li>Office administration and day-to-day support</li>
+          <li>Document management and filing</li>
+          <li>Manage suppliers, invoices and payments</li>
+          <li>General office coordination and support</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="stitle"><span class="ic">🤝</span>Sales Support (as needed)</div>
+        <ul>
+          <li>Assist with lead follow-up and admin tasks</li>
+          <li>Help prepare quotes and sample tracking</li>
+          <li>Support sales team with customer requests</li>
+          <li>Provide operational info to help close sales</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SALES TEAM -->
+    <div class="col sales-col">
+      <div class="col-head sales">
+        <div class="name">Sales Team</div>
+        <div class="role">Account Managers</div>
+        <div class="tagline">Drive sales growth by generating leads, building relationships and winning business.</div>
+      </div>
+
+      <div class="rep-card">
+        <div class="name">Bruno Giller</div>
+        <div class="role">Account Manager</div>
+        <ul>
+          <li>Generate 2 new leads and opportunities. Do not get existing clients in Fresho. Just work on your own leads</li>
+          <li>Cold calling, emails and Instagram outreach</li>
+          <li>Customer visits and menu discussions</li>
+          <li>Samples, quotes and follow-ups</li>
+          <li>Update CRM and manage pipeline</li>
+          <li>Build and maintain strong customer relationships</li>
+        </ul>
+      </div>
+
+      <div class="rep-card">
+        <div class="name">Vivita Dolman</div>
+        <div class="role">Client Relationship Manager</div>
+        <ul>
+          <li>Generate 2 new leads and opportunities. Do not get existing clients in Fresho. Just work on your own leads</li>
+          <li>Cold calling, emails and Instagram outreach</li>
+          <li>Customer visits and menu discussions</li>
+          <li>Samples, quotes and follow-ups</li>
+          <li>Update CRM and manage pipeline</li>
+          <li>Build and maintain strong customer relationships</li>
+        </ul>
+      </div>
+
+      <div class="rep-card">
+        <div class="name">Mario Oppia</div>
+        <div class="role">Client Relationship Manager</div>
+        <ul>
+         <li>Generate 2 new leads and opportunities. Do not get existing clients in Fresho. Just work on your own leads</li>
+          <li>Cold calling, emails and Instagram outreach</li>
+          <li>Customer visits and menu discussions</li>
+          <li>Samples, quotes and follow-ups</li>
+          <li>Update CRM and manage pipeline</li>
+          <li>Build and maintain strong customer relationships</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="together">
+    <div class="label" style="width:100%;">How We Work Together</div>
+    <div class="item"><span class="ic">👥</span><span class="txt">All leads are recorded in the Account Managers Sales Pipeline board and kept up to date</span></div>
+    <div class="item"><span class="ic">👥</span><span class="txt">Account Managers are expected to update the account type field (new/existing). This field is mandatory and should not be left blank. Correctly identifying whether an account is New or Existing is important for accurate reporting, lead tracking, account management, and overall CRM data quality.  </span></div>
+    <div class="item"><span class="ic">🔄</span><span class="txt">Sales, Operations and Systems work together to serve our clients</span></div>
+    <div class="item"><span class="ic">📈</span><span class="txt">Weekly communication, reporting and continuous improvement</span></div>
+    <div class="item"><span class="ic">🎯</span><span class="txt">Focus on premium products, premium service and long-term customer relationships</span></div>
+  </div>
+
+  <div class="goal">
+    <div class="label">Our Common Goal</div>
+    <p>Provide premium seafood and outstanding service to our customers, drive sustainable growth, and build long-term partnerships with the best restaurants.</p>
+   <p>Our target is to have 2000+ active leads and customers.</p>
+  </div>
+
+  <div class="divider"><div class="ln"></div><div class="dot"></div><div class="ln"></div></div>
+
+  <div class="week-header">
+    <div class="eyebrow">Astakos Wholesale — Sales Team</div>
+    <h2>Weekly Sales Workflow</h2>
+    <p class="sub">How every Account Manager plans, prospects, engages, follows up and reviews each week</p>
+  </div>
+
+  <div class="flow-strip">
+    <div class="flow-pill day-mon"><div class="d">MON — PLAN</div><div class="o">Set direction</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-pill day-tue"><div class="d">TUE — PROSPECT</div><div class="o">Make contact</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-pill day-wed"><div class="d">WED — ENGAGE</div><div class="o">Visits &amp; quotes</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-pill day-thu"><div class="d">THU — FOLLOW UP</div><div class="o">Convert</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-pill day-fri"><div class="d">FRI — REVIEW</div><div class="o">Close &amp; reset</div></div>
+  </div>
+
+  <div class="days-row">
+
+    <!-- MONDAY -->
+    <div class="day-col mon">
+      <div class="day-head day-mon">
+        <div class="badge">1</div>
+        <div class="dname">Monday</div>
+        <div class="dtag">Plan &amp; Prepare</div>
+        <div class="dobj">Set the direction for the entire week.</div>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📍</span>Select Weekly Area</div>
+        <ul>
+          <li>Choose one geographic focus area (suburb, cluster or CBD)</li>
+          <li>Record the selected area in Monday.com</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📋</span>Build Prospect List</div>
+        <ul>
+          <li>Min. 5 qualified prospects for any road visit</li>
+          <li>Build a larger list to support the whole week</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🔍</span>Review Existing Leads</div>
+        <ul>
+          <li>Walk the full pipeline, New Leads → Customer</li>
+          <li>Flag overdue follow-ups, quotes &amp; samples</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🦪</span>Product Focus &amp; Pricing</div>
+        <ul>
+          <li>Know this week's featured product, pricing &amp; selling points</li>
+          <li>Confirm sample availability and specials</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">💻</span>Monday CRM Check</div>
+        <ul>
+          <li>Every lead: contact, area, stage, notes, next action, follow-up date</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TUESDAY -->
+    <div class="day-col tue">
+      <div class="day-head day-tue">
+        <div class="badge">2</div>
+        <div class="dname">Tuesday</div>
+        <div class="dtag">Prospect &amp; Contact</div>
+        <div class="dobj">Generate conversations and opportunities.</div>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📞</span>Cold Calling</div>
+        <ul>
+          <li>Discovery: current supplier, satisfaction, menu changes</li>
+          <li>Offer a sample where relevant</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🔄</span>Update CRM Immediately</div>
+        <ul>
+          <li>Contact → Update CRM → Record Outcome → Next Action</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📷</span>Instagram Prospecting</div>
+        <ul>
+          <li>Find Restaurant → Follow → Engage → Contact → Record</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">✅</span>Qualify the Lead</div>
+        <ul>
+          <li>Premium, quality, growth potential, open to new suppliers</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🦪</span>Product Focus</div>
+        <ul>
+          <li>Introduce the featured product — match to customer needs, don't force it</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WEDNESDAY -->
+    <div class="day-col wed">
+      <div class="day-head day-wed">
+        <div class="badge">3</div>
+        <div class="dname">Wednesday</div>
+        <div class="dtag">Visits, Samples &amp; Quotes</div>
+        <div class="dobj">Convert conversations into opportunities.</div>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🚗</span>Customer Visits</div>
+        <ul>
+          <li>Min. 5 qualified prospects per trip</li>
+          <li>Avoid driving out for just one customer</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📦</span>Deliver Samples</div>
+        <ul>
+          <li>Record product, date, customer, feedback &amp; follow-up date</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🍽️</span>Menu Discussions</div>
+        <ul>
+          <li>Changes, additions, removals, premium alternatives</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">💲</span>Prepare Quotes</div>
+        <ul>
+          <li>Check Product → Check Price → Create → Send → Record</li>
+          <li>Use the approved Monday.com quoting process</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📅</span>Quote Follow-Up Date</div>
+        <ul>
+          <li>Every quote gets a follow-up date — never send without one</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="day-col thu">
+      <div class="day-head day-thu">
+        <div class="badge">4</div>
+        <div class="dname">Thursday</div>
+        <div class="dtag">Follow-Up &amp; Conversion</div>
+        <div class="dobj">Turn opportunities into customers.</div>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">💲</span>Follow Up on Quotes</div>
+        <ul>
+          <li>Reviewed it? Questions? Adjustments? Ready to proceed?</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📦</span>Follow Up on Samples</div>
+        <ul>
+          <li>Tried it? Thoughts? Want pricing or supply arranged?</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🔥</span>Follow Up Warm Leads</div>
+        <ul>
+          <li>Connected, Needs Identified, Proposal Sent, Negotiation, Nurture</li>
+          <li>Prioritize opportunities closest to conversion</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">💻</span>Update CRM</div>
+        <ul>
+          <li>Status, notes, feedback, next action, follow-up date</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🚧</span>Identify Blockers</div>
+        <ul>
+          <li>Pricing, availability, delivery or product issues</li>
+          <li>Raise to Michael / Operations</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="day-col fri">
+      <div class="day-head day-fri">
+        <div class="badge">5</div>
+        <div class="dname">Friday</div>
+        <div class="dtag">Review, Clean Up &amp; Report</div>
+        <div class="dobj">Close the week properly, prepare for the next.</div>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🧹</span>CRM Cleanup</div>
+        <ul>
+          <li>No outdated leads, contacts, stages, quotes or notes</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📊</span>Review Weekly Activity</div>
+        <ul>
+          <li>Check KPIs against target — see summary below</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">📌</span>Outstanding Work</div>
+        <ul>
+          <li>Every open item needs an Owner + Next Action + Due Date</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">🗂️</span>Lost / Unqualified Review</div>
+        <ul>
+          <li>Move to Lost, Not Qualified or Nurture — don't over-invest</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="stitle"><span class="ic">➡️</span>Prepare Next Week</div>
+        <ul>
+          <li>Next area, opportunities, visits, samples &amp; requested products</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="kpi-box">
+    <div class="label">Friday KPI Review</div>
+    <div class="kpi-grid">
+      <div class="kpi-item"><span class="kname">Weekly Area Selected</span><span class="ktag done">✅</span></div>
+      <div class="kpi-item"><span class="kname">New Leads Added</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Leads Contacted</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Calls Made</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Customers Connected</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Customer Visits</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Samples Sent</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Quotes Sent</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Quotes Followed Up</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">New Customers</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Opportunities Won</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">Follow-ups Outstanding</span><span class="ktag">Track</span></div>
+      <div class="kpi-item"><span class="kname">CRM Updated</span><span class="ktag done">✅</span></div>
+    </div>
+  </div>
+
+  <div class="nonneg">
+    <div class="label">Daily Non-Negotiables — Every Account Manager, Every Day</div>
+    <div class="nonneg-grid">
+      <div class="nn-item"><span class="num">01</span><span class="txt"><b>Update the CRM</b> — if you contacted the customer, update Monday</span></div>
+      <div class="nn-item"><span class="num">02</span><span class="txt"><b>Record the Next Action</b> — every active lead answers "what happens next?"</span></div>
+      <div class="nn-item"><span class="num">03</span><span class="txt"><b>Follow Up</b> — never let quotes, samples or opportunities be forgotten</span></div>
+      <div class="nn-item"><span class="num">04</span><span class="txt"><b>Check Product Info</b> — use current product &amp; pricing information</span></div>
+      <div class="nn-item"><span class="num">05</span><span class="txt"><b>Communicate</b> — raise issues early, before they become problems</span></div>
+      <div class="nn-item"><span class="num">06</span><span class="txt"><b>Work the Area</b> — focus activity around the selected weekly area</span></div>
+      <div class="nn-item"><span class="num">07</span><span class="txt"><b>Qualify</b> — focus time on restaurants that fit Astakos</span></div>
+    </div>
+  </div>
+
+  <footer class="pagefoot">Astakos Fish Market — Astakos Wholesale &nbsp;|&nbsp; Last updated: August 2026</footer>
+ <footer class="pagefoot">Created by Business Systems Manager: MC Tanurio — Astakos Wholesale
+ &nbsp;|&nbsp; Last updated: August 2026</footer>
+
+</div>
+</body>
+</html>
+
